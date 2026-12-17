@@ -1,0 +1,26 @@
+---
+layout: single
+---
+<div class="paper">
+  <p>{{ page.paper_byline }}</p>
+  {% if page.paper_role %}<p class="role">{{ page.paper_role | escape }}</p>{% endif %}
+  {% if page.paper_short_name %}<p><strong>{{ page.paper_short_name | escape }}</strong></p>{% endif %}
+  <h2>{% if page.paper_abstract %}Abstract{% else %}Research summary{% endif %}</h2>
+  {% if page.paper_abstract %}
+    {% for paragraph in page.paper_abstract %}<p>{{ paragraph | escape }}</p>{% endfor %}
+  {% else %}
+    <p>{{ page.description | escape }}</p>
+  {% endif %}
+  <p><em>{{ page.paper_citation | escape }}</em><br>
+    <time datetime="{{ page.paper_date }}">{{ page.paper_date_label | escape }}</time></p>
+  <p class="pub-legend"><sup>†</sup> Co-first authors (equal contribution) &nbsp; <sup>*</sup> Corresponding authors.</p>
+  <p><a href="https://doi.org/{{ page.paper_doi | escape }}">Publisher version</a>
+  {% if page.paper_external_text %} · <a href="{{ page.paper_external_text | escape }}">Full-text PDF (external)</a>{% endif %}
+  {% if page.paper_code_url %} · <a href="{{ page.paper_code_url | escape }}">Code</a>{% endif %}</p>
+  <p>DOI: <a href="https://doi.org/{{ page.paper_doi | escape }}">{{ page.paper_doi | escape }}</a></p>
+  {% if page.paper_license_url %}
+    <p class="pub-legend">Abstract reproduced from the published article under
+      <a href="{{ page.paper_license_url | escape }}">{{ page.paper_license_name | escape }}</a>.</p>
+  {% endif %}
+  <p><a href="{{ '/publications/' | relative_url }}">Back to publications</a></p>
+</div>

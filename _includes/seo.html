@@ -110,6 +110,9 @@
 {% if site.yandex_site_verification %}
   <meta name="yandex-verification" content="{{ site.yandex_site_verification }}">
 {% endif %}
+{% if page.paper_doi and page.paper_authors %}
+  {% include paper-seo.html %}
+{% endif %}
 <!-- end SEO -->
 
 <!-- Open Graph protocol data (https://ogp.me/), used by social media -->
